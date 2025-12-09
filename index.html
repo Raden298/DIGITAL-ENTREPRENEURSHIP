@@ -86,9 +86,9 @@
       </div>
     </section>
 
-    <!-- LIST PRODUK -->
-    <section id="product-list" class="product-grid">
-      <!-- Kartu HP akan di-generate lewat JavaScript -->
+    <!-- LIST PRODUK (PER BRAND SECTION) -->
+    <section id="product-list" class="product-list-container">
+      <!-- Section per brand akan di-generate via JS -->
     </section>
   </main>
 
@@ -149,9 +149,7 @@
       <h2>Keranjang Belanja</h2>
       <button id="cart-close" class="cart-close">&times;</button>
     </div>
-    <div id="cart-items" class="cart-items">
-      <!-- Item keranjang via JS -->
-    </div>
+    <div id="cart-items" class="cart-items"></div>
     <div class="cart-footer">
       <div class="cart-total-row">
         <span>Total:</span>
@@ -635,7 +633,7 @@
     let activeBrand = "all";
     let searchKeyword = "";
     let cart = [];
-    let currentSelection = null; // data saat buka modal qty
+    let currentSelection = null;
 
     // ======== HELPER ========
     function formatRupiah(value) {
@@ -643,10 +641,13 @@
     }
 
     function getMinPrice(product) {
-      return product.storages.reduce((min, s) => (s.price < min ? s.price : min), product.storages[0].price);
+      return product.storages.reduce(
+        (min, s) => (s.price < min ? s.price : min),
+        product.storages[0].price
+      );
     }
 
-    // ======== RENDER PRODUK ========
+    // ======== RENDER PRODUK (GROUP PER BRAND) ========
     const productListEl = document.getElementById("product-list");
     const productCountInfoEl = document.getElementById("product-count-info");
 
@@ -674,59 +675,85 @@
         return;
       }
 
-      filtered.forEach((product, index) => {
-        const minPrice = getMinPrice(product);
-        const storageOptions = product.storages
-          .map(
-            (s, i) =>
-              `<option value="${s.storage}" data-price="${s.price}" ${i === 0 ? "selected" : ""}>${s.storage} - Rp ${formatRupiah(
-                s.price
-              )}</option>`
-          )
-          .join("");
+      const allBrandsOrder = ["iPhone", "Samsung", "Xiaomi", "Huawei"];
+      const brandsToShow =
+        activeBrand === "all" ? allBrandsOrder : [activeBrand];
 
-        const colorOptions = product.colors
-          .map((c, i) => `<option value="${c}" ${i === 0 ? "selected" : ""}>${c}</option>`)
-          .join("");
+      brandsToShow.forEach((brandName) => {
+        const brandProducts = filtered.filter((p) => p.brand === brandName);
+        if (brandProducts.length === 0) return;
 
-        const card = document.createElement("article");
-        card.className = "product-card";
-        card.dataset.index = products.indexOf(product);
+        const section = document.createElement("section");
+        section.className = "brand-section";
 
-        card.innerHTML = `
-          <div class="product-image-wrapper">
-            <img src="${product.image}" alt="${product.name}" class="product-image" />
-            <span class="product-brand">${product.brand}</span>
-          </div>
-          <div class="product-body">
-            <h3 class="product-name">${product.name}</h3>
-            <p class="product-series">Series ${product.series}</p>
-            <p class="product-price" data-base-price="${minPrice}">
-              Mulai dari <span class="price-text">Rp ${formatRupiah(minPrice)}</span>
-            </p>
+        const heading = document.createElement("h2");
+        heading.className = "brand-heading";
+        heading.textContent = brandName;
+        section.appendChild(heading);
 
-            <div class="selectors">
-              <div class="selector">
-                <label>Storage</label>
-                <select class="storage-select">
-                  ${storageOptions}
-                </select>
-              </div>
-              <div class="selector">
-                <label>Warna</label>
-                <select class="color-select">
-                  ${colorOptions}
-                </select>
-              </div>
+        const grid = document.createElement("div");
+        grid.className = "brand-grid";
+        section.appendChild(grid);
+
+        brandProducts.forEach((product) => {
+          const minPrice = getMinPrice(product);
+          const storageOptions = product.storages
+            .map(
+              (s, i) =>
+                `<option value="${s.storage}" data-price="${s.price}" ${
+                  i === 0 ? "selected" : ""
+                }>${s.storage} - Rp ${formatRupiah(s.price)}</option>`
+            )
+            .join("");
+
+          const colorOptions = product.colors
+            .map(
+              (c, i) =>
+                `<option value="${c}" ${i === 0 ? "selected" : ""}>${c}</option>`
+            )
+            .join("");
+
+          const card = document.createElement("article");
+          card.className = "product-card";
+          card.dataset.index = products.indexOf(product);
+
+          card.innerHTML = `
+            <div class="product-image-wrapper">
+              <img src="${product.image}" alt="${product.name}" class="product-image" />
+              <span class="product-brand">${product.brand}</span>
             </div>
+            <div class="product-body">
+              <h3 class="product-name">${product.name}</h3>
+              <p class="product-series">Series ${product.series}</p>
+              <p class="product-price" data-base-price="${minPrice}">
+                Mulai dari <span class="price-text">Rp ${formatRupiah(minPrice)}</span>
+              </p>
 
-            <button class="btn secondary full add-to-cart-btn">
-              Add to Cart
-            </button>
-          </div>
-        `;
+              <div class="selectors">
+                <div class="selector">
+                  <label>Storage</label>
+                  <select class="storage-select">
+                    ${storageOptions}
+                  </select>
+                </div>
+                <div class="selector">
+                  <label>Warna</label>
+                  <select class="color-select">
+                    ${colorOptions}
+                  </select>
+                </div>
+              </div>
 
-        productListEl.appendChild(card);
+              <button class="btn secondary full add-to-cart-btn">
+                Add to Cart
+              </button>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+
+        productListEl.appendChild(section);
       });
 
       attachCardEvents();
@@ -740,14 +767,12 @@
         const storageSelect = card.querySelector(".storage-select");
         const priceEl = card.querySelector(".product-price .price-text");
 
-        // Update harga saat ganti storage
         storageSelect.addEventListener("change", () => {
           const selectedOption = storageSelect.selectedOptions[0];
           const price = Number(selectedOption.dataset.price || "0");
           priceEl.textContent = "Rp " + formatRupiah(price);
         });
 
-        // Add to cart -> buka modal qty
         const addBtn = card.querySelector(".add-to-cart-btn");
         addBtn.addEventListener("click", () => {
           const index = Number(card.dataset.index);
@@ -791,7 +816,8 @@
       qtyProductNameEl.textContent = currentSelection.name;
       qtyProductVariantEl.textContent =
         currentSelection.storage + " • Variant " + currentSelection.color;
-      qtyProductPriceEl.textContent = "Harga: Rp " + formatRupiah(currentSelection.price);
+      qtyProductPriceEl.textContent =
+        "Harga: Rp " + formatRupiah(currentSelection.price);
 
       overlayEl.classList.remove("hidden");
       qtyModalEl.classList.remove("hidden");
@@ -804,16 +830,13 @@
 
     qtyCloseEl.addEventListener("click", closeQtyModal);
     overlayEl.addEventListener("click", () => {
-      // close semua panel saat klik overlay
       closeQtyModal();
       closeCartPanel();
     });
 
     qtyDecreaseEl.addEventListener("click", () => {
       let val = Number(qtyValueEl.textContent);
-      if (val > 1) {
-        qtyValueEl.textContent = String(val - 1);
-      }
+      if (val > 1) qtyValueEl.textContent = String(val - 1);
     });
 
     qtyIncreaseEl.addEventListener("click", () => {
@@ -836,13 +859,8 @@
     const cartTotalEl = document.getElementById("cart-total");
     const paymentNowEl = document.getElementById("payment-now");
 
-    cartBtnEl.addEventListener("click", () => {
-      openCartPanel();
-    });
-
-    cartCloseEl.addEventListener("click", () => {
-      closeCartPanel();
-    });
+    cartBtnEl.addEventListener("click", () => openCartPanel());
+    cartCloseEl.addEventListener("click", () => closeCartPanel());
 
     function openCartPanel() {
       overlayEl.classList.remove("hidden");
@@ -933,7 +951,6 @@
 
       cartTotalEl.textContent = "Rp " + formatRupiah(total);
 
-      // event tombol qty & hapus
       cartItemsEl.querySelectorAll(".cart-qty-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const index = Number(btn.dataset.index);
@@ -979,7 +996,6 @@
         lines.join("\n") +
         `\nTotal: Rp ${formatRupiah(total)}\nApakah barangnya ready?`;
 
-      // nomor WA: 081224733256 -> format internasional: 6281224733256
       const waNumber = "6281224733256";
       const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
       window.open(url, "_blank");
@@ -994,7 +1010,6 @@
           const brand = chip.dataset.brand;
           activeBrand = brand;
 
-          // toggle active
           chips.forEach((c) => c.classList.remove("active"));
           chips.forEach((c) => {
             if (c.dataset.brand === brand) c.classList.add("active");

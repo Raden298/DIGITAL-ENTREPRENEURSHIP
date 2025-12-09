@@ -28,7 +28,7 @@ body {
   background: radial-gradient(circle at top, #111827 0, #020617 52%, #020617 100%);
   color: var(--text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-  scroll-behavior: smooth; /* bikin scroll lebih halus */
+  scroll-behavior: smooth;
 }
 
 /* NAVBAR */
@@ -367,13 +367,38 @@ body {
   color: var(--text-soft);
 }
 
-/* PRODUCT GRID */
+/* PRODUCT LIST CONTAINER (outer) */
 
-.product-grid {
+.product-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+/* Brand section & heading */
+
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brand-heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+/* Grid di dalam tiap brand */
+
+.brand-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
-  margin-top: 18px;
 }
 
 /* Product card */
@@ -489,7 +514,6 @@ body {
 /* Empty state */
 
 .empty-state {
-  grid-column: 1 / -1;
   text-align: center;
   padding: 20px;
   border-radius: 16px;
@@ -865,7 +889,11 @@ body {
     align-items: flex-start;
   }
 
-  .product-grid {
+  .product-list-container {
+    gap: 18px;
+  }
+
+  .brand-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
