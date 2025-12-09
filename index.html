@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>WEB HP Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-mark">📱</span>
+      <span>WEB HP STORE</span>
+    </div>
+
+    <nav class="nav-actions">
+      <button class="brand-chip active" data-brand="all">Semua</button>
+      <button class="brand-chip" data-brand="iPhone">iPhone</button>
+      <button class="brand-chip" data-brand="Samsung">Samsung</button>
+      <button class="brand-chip" data-brand="Xiaomi">Xiaomi</button>
+      <button class="brand-chip" data-brand="Huawei">Huawei</button>
+
+      <div class="cart-wrapper">
+        <button id="cart-btn" class="cart-btn">
+          🛒 <span>Keranjang</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION PALING ATAS -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Temukan HP Impianmu ⚡</h1>
+      <p>
+        Pilih iPhone, Samsung, Xiaomi, atau Huawei dengan varian storage dan warna favorit.
+        Checkout langsung via WhatsApp dengan sekali klik.
+      </p>
+      <div class="hero-actions">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Cari model, misal: iPhone 16 Pro Max..."
+        />
+        <button id="scroll-to-products" class="btn primary">Lihat Semua HP</button>
+      </div>
+      <div class="hero-badges">
+        <span>✅ Varian lengkap</span>
+        <span>✅ Harga fixed</span>
+        <span>✅ Order via WhatsApp</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <span class="hero-tag">Best Seller</span>
+        <h2>iPhone 16e</h2>
+        <p>Mulai dari <strong>Rp 12.499.000</strong></p>
+        <p class="hero-mini-text">128 GB • 256 GB • 512 GB</p>
+      </div>
+      <div class="hero-card secondary">
+        <h3>Promo Samsung S25 Series</h3>
+        <p>Mulai Rp 8.999.999</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- FILTER BAR -->
+    <section class="filter-bar">
+      <div class="filter-left">
+        <label class="filter-label">Filter Brand:</label>
+        <div class="brand-chips-inline">
+          <button class="brand-chip small active" data-brand="all">Semua</button>
+          <button class="brand-chip small" data-brand="iPhone">iPhone</button>
+          <button class="brand-chip small" data-brand="Samsung">Samsung</button>
+          <button class="brand-chip small" data-brand="Xiaomi">Xiaomi</button>
+          <button class="brand-chip small" data-brand="Huawei">Huawei</button>
+        </div>
+      </div>
+      <div class="filter-right">
+        <span class="filter-info" id="product-count-info"></span>
+      </div>
+    </section>
+
+    <!-- LIST PRODUK -->
+    <section id="product-list" class="product-grid">
+      <!-- Kartu HP akan di-generate lewat JavaScript -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <h3>WEB HP STORE</h3>
+        <p>Fast response via WhatsApp & Instagram.</p>
+      </div>
+      <div class="footer-links">
+        <a
+          href="https://wa.me/6281224733256"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-btn footer-btn-wa"
+        >
+          💬 Chat WhatsApp
+        </a>
+        <a
+          href="https://instagram.com/radnumr_"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-btn footer-btn-ig"
+        >
+          📸 Instagram
+        </a>
+      </div>
+      <p class="footer-copy">© 2025 WEB HP · radnumr_</p>
+    </div>
+  </footer>
+
+  <!-- OVERLAY -->
+  <div id="overlay" class="overlay hidden"></div>
+
+  <!-- MODAL JUMLAH (QTY) -->
+  <div id="qty-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="qty-close">&times;</button>
+      <h2>Tambah ke Keranjang</h2>
+      <p id="qty-product-name" class="modal-product-name"></p>
+      <p id="qty-product-variant" class="modal-product-variant"></p>
+      <p id="qty-product-price" class="modal-product-price"></p>
+
+      <div class="qty-control">
+        <button id="qty-decrease" class="qty-btn">−</button>
+        <span id="qty-value" class="qty-value">1</span>
+        <button id="qty-increase" class="qty-btn">+</button>
+      </div>
+
+      <button id="confirm-add-to-cart" class="btn primary full">Tambah ke Keranjang</button>
+    </div>
+  </div>
+
+  <!-- PANEL KERANJANG -->
+  <aside id="cart-panel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h2>Keranjang Belanja</h2>
+      <button id="cart-close" class="cart-close">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <!-- Item keranjang via JS -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cart-total" class="cart-total">Rp 0</span>
+      </div>
+      <button id="payment-now" class="btn primary full">Payment Now (WhatsApp)</button>
+      <p class="cart-note">
+        *Pesanan akan dikirim ke WhatsApp: <strong>0812-2473-3256</strong><br />
+        Format pesan otomatis sesuai isi keranjang.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    // ======== DATA PRODUK ========
+
+    const products = [
+      // ================= iPHONE =================
+      {
+        brand: "iPhone",
+        series: "16",
+        name: "iPhone 16e",
+        image: "images/iPhone/iPhone 16e.jpg",
+        storages: [
+          { storage: "128 GB", price: 12499000 },
+          { storage: "256 GB", price: 14999000 },
+          { storage: "512 GB", price: 18999000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "16",
+        name: "iPhone 16",
+        image: "images/iPhone/iPhone 16.jpg",
+        storages: [
+          { storage: "128 GB", price: 13999000 },
+          { storage: "256 GB", price: 16999000 },
+          { storage: "512 GB", price: 17999000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "16",
+        name: "iPhone 16 Plus",
+        image: "images/iPhone/iPhone 16 Plus.jpg",
+        storages: [
+          { storage: "128 GB", price: 14999000 },
+          { storage: "256 GB", price: 16499000 },
+          { storage: "512 GB", price: 18499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "16",
+        name: "iPhone 16 Pro",
+        image: "images/iPhone/iPhone 16 Pro.jpg",
+        storages: [
+          { storage: "128 GB", price: 16999000 },
+          { storage: "256 GB", price: 18499000 },
+          { storage: "512 GB", price: 19499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "16",
+        name: "iPhone 16 Pro Max",
+        image: "images/iPhone/iPhone 16 Pro Max.jpg",
+        storages: [
+          { storage: "128 GB", price: 18999000 },
+          { storage: "256 GB", price: 21499000 },
+          { storage: "512 GB", price: 23499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+
+      // iPhone 15 series
+      {
+        brand: "iPhone",
+        series: "15",
+        name: "iPhone 15",
+        image: "images/iPhone/iPhone 15.jpg",
+        storages: [
+          { storage: "128 GB", price: 11499000 },
+          { storage: "256 GB", price: 12999000 },
+          { storage: "512 GB", price: 14499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "15",
+        name: "iPhone 15 Plus",
+        image: "images/iPhone/iPhone 15 Plus.jpg",
+        storages: [
+          { storage: "128 GB", price: 12999000 },
+          { storage: "256 GB", price: 14499000 },
+          { storage: "512 GB", price: 15499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "15",
+        name: "iPhone 15 Pro",
+        image: "images/iPhone/iPhone 15 Pro.jpg",
+        storages: [
+          { storage: "128 GB", price: 13999000 },
+          { storage: "256 GB", price: 15499000 },
+          { storage: "512 GB", price: 16499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "15",
+        name: "iPhone 15 Pro Max",
+        image: "images/iPhone/iPhone 15 Pro Max.jpg",
+        storages: [
+          { storage: "128 GB", price: 15999000 },
+          { storage: "256 GB", price: 16499000 },
+          { storage: "512 GB", price: 17999000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+
+      // iPhone 13 series
+      {
+        brand: "iPhone",
+        series: "13",
+        name: "iPhone 13",
+        image: "images/iPhone/iPhone 13.jpg",
+        storages: [
+          { storage: "128 GB", price: 8299000 },
+          { storage: "256 GB", price: 10499000 },
+          { storage: "512 GB", price: 11499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "13",
+        name: "iPhone 13 Pro",
+        image: "images/iPhone/iPhone 13 Pro.jpg",
+        storages: [
+          { storage: "128 GB", price: 10399000 },
+          { storage: "256 GB", price: 12599000 },
+          { storage: "512 GB", price: 13499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+      {
+        brand: "iPhone",
+        series: "13",
+        name: "iPhone 13 Pro Max",
+        image: "images/iPhone/iPhone 13 Pro Max.jpg",
+        storages: [
+          { storage: "128 GB", price: 11699000 },
+          { storage: "256 GB", price: 13499000 },
+          { storage: "512 GB", price: 14499000 }
+        ],
+        colors: ["Black", "Blue", "Pink", "Grey"]
+      },
+
+      // ================= SAMSUNG =================
+      {
+        brand: "Samsung",
+        series: "S25",
+        name: "Galaxy S25",
+        image: "images/samsung/Galaxy S25.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 13999000 },
+          { storage: "512 GB / 12 GB", price: 15999000 }
+        ],
+        colors: ["White", "Black", "Blue", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S25",
+        name: "Galaxy S25 FE",
+        image: "images/samsung/Galaxy S25 FE.jpg",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 8999999 },
+          { storage: "256 GB / 8 GB", price: 9999999 }
+        ],
+        colors: ["White", "Black", "Deep Blue", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S25",
+        name: "Galaxy S25+",
+        image: "images/samsung/Galaxy S25+.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 15699000 },
+          { storage: "512 GB / 12 GB", price: 17399000 }
+        ],
+        colors: ["White", "Deep Blue", "Black", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S25",
+        name: "Galaxy S25 EDGE",
+        image: "images/samsung/Galaxy S25 Edge.jpg",
+        storages: [{ storage: "256 GB / 12 GB", price: 14999999 }],
+        colors: ["Black"]
+      },
+      {
+        brand: "Samsung",
+        series: "S25",
+        name: "Galaxy S25 Ultra",
+        image: "images/samsung/Galaxy S25 Ultra.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 23699000 },
+          { storage: "512 GB / 12 GB", price: 27699000 },
+          { storage: "1 TB / 12 GB", price: 31599000 }
+        ],
+        colors: ["White", "Black", "Deep Blue", "Grey"]
+      },
+
+      {
+        brand: "Samsung",
+        series: "S24",
+        name: "Galaxy S24",
+        image: "images/samsung/Galaxy S24.jpg",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 12499000 },
+          { storage: "256 GB / 12 GB", price: 15699000 },
+          { storage: "512 GB / 12 GB", price: 17399000 }
+        ],
+        colors: ["White", "Black", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S24",
+        name: "Galaxy S24 FE",
+        image: "images/samsung/Galaxy S24 FE.jpg",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 10499000 },
+          { storage: "256 GB / 8 GB", price: 11699000 }
+        ],
+        colors: ["White", "Black", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S24",
+        name: "Galaxy S24 Ultra",
+        image: "images/samsung/Galaxy S24 Ultra.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 21599000 },
+          { storage: "512 GB / 12 GB", price: 24499000 },
+          { storage: "1 TB / 12 GB", price: 28499000 }
+        ],
+        colors: ["White", "Black", "Grey"]
+      },
+
+      {
+        brand: "Samsung",
+        series: "S23",
+        name: "Galaxy S23",
+        image: "images/samsung/Galaxy S23.jpg",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 9699000 },
+          { storage: "256 GB / 8 GB", price: 11399000 }
+        ],
+        colors: ["White", "Black", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S23",
+        name: "Galaxy S23 FE",
+        image: "images/samsung/Galaxy S23 FE.jpg",
+        storages: [{ storage: "128 GB / 8 GB", price: 8999999 }],
+        colors: ["White", "Black", "Grey"]
+      },
+      {
+        brand: "Samsung",
+        series: "S23",
+        name: "Galaxy S23 Ultra",
+        image: "images/samsung/Galaxy S23 Ultra.jpg",
+        storages: [
+          { storage: "256 GB / 8 GB", price: 14699000 },
+          { storage: "512 GB / 8 GB", price: 17399000 }
+        ],
+        colors: ["White", "Black", "Grey"]
+      },
+
+      // ================= XIAOMI =================
+      {
+        brand: "Xiaomi",
+        series: "15",
+        name: "Xiaomi 15",
+        image: "images/xiaomi/Xiaomi 15.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 11999000 },
+          { storage: "512 GB / 12 GB", price: 12999000 }
+        ],
+        colors: ["White", "Black", "Green"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "15",
+        name: "Xiaomi 15 Pro",
+        image: "images/xiaomi/Xiaomi 15 Pro.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 13999000 },
+          { storage: "512 GB / 12 GB", price: 15999000 }
+        ],
+        colors: ["White", "Spruce Green", "Liquid Silver", "Titanium"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "15",
+        name: "Xiaomi 15S Pro",
+        image: "images/xiaomi/Xiaomi 15S Pro.jpg",
+        storages: [
+          { storage: "512 GB / 12 GB", price: 10999000 },
+          { storage: "1 TB / 12 GB", price: 12990000 }
+        ],
+        colors: ["For Sky Blue", "Dragon Scale Fiber"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "15",
+        name: "Xiaomi 15 Ultra",
+        image: "images/xiaomi/Xiaomi 15 Ultra.jpg",
+        storages: [
+          { storage: "512 GB / 16 GB", price: 16999000 },
+          { storage: "1 TB / 16 GB", price: 19999000 }
+        ],
+        colors: ["Black", "White", "Silver Chrome"]
+      },
+
+      {
+        brand: "Xiaomi",
+        series: "14",
+        name: "Xiaomi 14",
+        image: "images/xiaomi/Xiaomi 14.jpg",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 7499000 },
+          { storage: "128 GB / 12 GB", price: 8299000 },
+          { storage: "256 GB / 12 GB", price: 10499000 }
+        ],
+        colors: ["Black", "Green", "White", "Jade Green"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "14",
+        name: "Xiaomi 14 Pro",
+        image: "images/xiaomi/Xiaomi 14 Pro.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 10999000 },
+          { storage: "512 GB / 12 GB", price: 12499000 }
+        ],
+        colors: ["White", "Black", "Grey", "Titanium"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "14",
+        name: "Xiaomi 14 Ultra",
+        image: "images/xiaomi/Xiaomi 14 Ultra.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 11999000 },
+          { storage: "256 GB / 16 GB", price: 12699000 },
+          { storage: "512 GB / 16 GB", price: 13499000 },
+          { storage: "1 TB / 16 GB", price: 15399000 }
+        ],
+        colors: ["Black", "Blue", "White", "Grey"]
+      },
+
+      {
+        brand: "Xiaomi",
+        series: "13",
+        name: "Xiaomi 13",
+        image: "images/xiaomi/Xiaomi 13.png",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 7499000 },
+          { storage: "256 GB / 8 GB", price: 9599000 },
+          { storage: "256 GB / 12 GB", price: 10899000 }
+        ],
+        colors: ["Black", "White", "Flora Green", "Alpine Blue"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "13",
+        name: "Xiaomi 13 Lite",
+        image: "images/xiaomi/Xiaomi 13 Lite.jpeg",
+        storages: [
+          { storage: "128 GB / 8 GB", price: 5499000 },
+          { storage: "256 GB / 8 GB", price: 7999000 }
+        ],
+        colors: ["Lite Pink", "Lite Blue", "Black"]
+      },
+      {
+        brand: "Xiaomi",
+        series: "13",
+        name: "Xiaomi 13 Ultra",
+        image: "images/xiaomi/Xiaomi 13 Ultra.jpeg",
+        storages: [
+          { storage: "256 GB / 8 GB", price: 13000000 },
+          { storage: "512 GB / 12 GB", price: 14599000 },
+          { storage: "1 TB / 16 GB", price: 15759000 }
+        ],
+        colors: ["Black", "Olive Green", "White"]
+      },
+
+      // ================= HUAWEI =================
+      {
+        brand: "Huawei",
+        series: "Pura 80",
+        name: "Pura P80 Regular",
+        image: "images/huawei/Pura 80 Regular.png",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 13499000 },
+          { storage: "512 GB / 12 GB", price: 14599000 },
+          { storage: "1 TB / 12 GB", price: 15799000 }
+        ],
+        colors: ["Glazed Red", "Glazed White", "Glazed Black"]
+      },
+      {
+        brand: "Huawei",
+        series: "Pura 80",
+        name: "Pura 80 Pro",
+        image: "images/huawei/Pura 80 Pro.jpg",
+        storages: [
+          { storage: "256 GB / 12 GB", price: 13999000 },
+          { storage: "512 GB / 12 GB", price: 14999000 },
+          { storage: "1 TB / 12 GB", price: 15799000 }
+        ],
+        colors: ["Glazed Red", "Glazed White", "Glazed Black"]
+      },
+      {
+        brand: "Huawei",
+        series: "Pura 80",
+        name: "Pura 80 Pro+",
+        image: "images/huawei/Pura 80 Pro+.jpeg",
+        storages: [
+          { storage: "512 GB / 16 GB", price: 18415000 },
+          { storage: "1 TB / 16 GB", price: 21599000 }
+        ],
+        colors: ["Glazed Red", "Glazed White", "Glazed Black", "Glazed Green"]
+      },
+      {
+        brand: "Huawei",
+        series: "Pura 80",
+        name: "Pura 80 Ultra",
+        image: "images/huawei/Pura 80 Ultra.png",
+        storages: [
+          { storage: "512 GB / 16 GB", price: 22999000 },
+          { storage: "1 TB / 16 GB", price: 25799000 }
+        ],
+        colors: ["Prestige Gold", "Golden Black"]
+      },
+      {
+        brand: "Huawei",
+        series: "Pura 70",
+        name: "Pura 70 Pro",
+        image: "images/huawei/Pura 70 Pro.jpg",
+        storages: [
+          { storage: "512 GB / 12 GB", price: 14599000 },
+          { storage: "1 TB / 12 GB", price: 15799000 }
+        ],
+        colors: ["Roland Purple", "Snow White", "Feather Black"]
+      },
+      {
+        brand: "Huawei",
+        series: "Pura 70",
+        name: "Pura 70 Ultra",
+        image: "images/huawei/Pura 70 Ultra.jpg",
+        storages: [
+          { storage: "512 GB / 16 GB", price: 17999000 },
+          { storage: "1 TB / 16 GB", price: 20999000 }
+        ],
+        colors: ["Chanson Green", "Starbust Black"]
+      }
+    ];
+
+    // ======== GLOBAL STATE ========
+    let activeBrand = "all";
+    let searchKeyword = "";
+    let cart = [];
+    let currentSelection = null; // data saat buka modal qty
+
+    // ======== HELPER ========
+    function formatRupiah(value) {
+      return value.toLocaleString("id-ID");
+    }
+
+    function getMinPrice(product) {
+      return product.storages.reduce((min, s) => (s.price < min ? s.price : min), product.storages[0].price);
+    }
+
+    // ======== RENDER PRODUK ========
+    const productListEl = document.getElementById("product-list");
+    const productCountInfoEl = document.getElementById("product-count-info");
+
+    function renderProducts() {
+      productListEl.innerHTML = "";
+
+      const filtered = products.filter((p) => {
+        const matchBrand = activeBrand === "all" || p.brand === activeBrand;
+        const keyword = searchKeyword.trim().toLowerCase();
+        const matchSearch =
+          keyword === "" ||
+          p.name.toLowerCase().includes(keyword) ||
+          p.brand.toLowerCase().includes(keyword) ||
+          (p.series && p.series.toLowerCase().includes(keyword));
+        return matchBrand && matchSearch;
+      });
+
+      if (productCountInfoEl) {
+        productCountInfoEl.textContent = `${filtered.length} produk ditemukan`;
+      }
+
+      if (filtered.length === 0) {
+        productListEl.innerHTML =
+          '<p class="empty-state">Tidak ada produk yang cocok dengan filter / pencarian kamu.</p>';
+        return;
+      }
+
+      filtered.forEach((product, index) => {
+        const minPrice = getMinPrice(product);
+        const storageOptions = product.storages
+          .map(
+            (s, i) =>
+              `<option value="${s.storage}" data-price="${s.price}" ${i === 0 ? "selected" : ""}>${s.storage} - Rp ${formatRupiah(
+                s.price
+              )}</option>`
+          )
+          .join("");
+
+        const colorOptions = product.colors
+          .map((c, i) => `<option value="${c}" ${i === 0 ? "selected" : ""}>${c}</option>`)
+          .join("");
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.dataset.index = products.indexOf(product);
+
+        card.innerHTML = `
+          <div class="product-image-wrapper">
+            <img src="${product.image}" alt="${product.name}" class="product-image" />
+            <span class="product-brand">${product.brand}</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-series">Series ${product.series}</p>
+            <p class="product-price" data-base-price="${minPrice}">
+              Mulai dari <span class="price-text">Rp ${formatRupiah(minPrice)}</span>
+            </p>
+
+            <div class="selectors">
+              <div class="selector">
+                <label>Storage</label>
+                <select class="storage-select">
+                  ${storageOptions}
+                </select>
+              </div>
+              <div class="selector">
+                <label>Warna</label>
+                <select class="color-select">
+                  ${colorOptions}
+                </select>
+              </div>
+            </div>
+
+            <button class="btn secondary full add-to-cart-btn">
+              Add to Cart
+            </button>
+          </div>
+        `;
+
+        productListEl.appendChild(card);
+      });
+
+      attachCardEvents();
+    }
+
+    // ======== EVENT CARD ========
+    function attachCardEvents() {
+      const cards = document.querySelectorAll(".product-card");
+
+      cards.forEach((card) => {
+        const storageSelect = card.querySelector(".storage-select");
+        const priceEl = card.querySelector(".product-price .price-text");
+
+        // Update harga saat ganti storage
+        storageSelect.addEventListener("change", () => {
+          const selectedOption = storageSelect.selectedOptions[0];
+          const price = Number(selectedOption.dataset.price || "0");
+          priceEl.textContent = "Rp " + formatRupiah(price);
+        });
+
+        // Add to cart -> buka modal qty
+        const addBtn = card.querySelector(".add-to-cart-btn");
+        addBtn.addEventListener("click", () => {
+          const index = Number(card.dataset.index);
+          const product = products[index];
+          const storage = storageSelect.value;
+          const colorSelect = card.querySelector(".color-select");
+          const color = colorSelect.value;
+          const selectedOption = storageSelect.selectedOptions[0];
+          const price = Number(selectedOption.dataset.price || "0");
+
+          currentSelection = {
+            productIndex: index,
+            name: product.name,
+            brand: product.brand,
+            storage,
+            color,
+            price
+          };
+
+          openQtyModal();
+        });
+      });
+    }
+
+    // ======== QTY MODAL ========
+    const overlayEl = document.getElementById("overlay");
+    const qtyModalEl = document.getElementById("qty-modal");
+    const qtyCloseEl = document.getElementById("qty-close");
+    const qtyValueEl = document.getElementById("qty-value");
+    const qtyDecreaseEl = document.getElementById("qty-decrease");
+    const qtyIncreaseEl = document.getElementById("qty-increase");
+    const qtyProductNameEl = document.getElementById("qty-product-name");
+    const qtyProductVariantEl = document.getElementById("qty-product-variant");
+    const qtyProductPriceEl = document.getElementById("qty-product-price");
+    const confirmAddBtn = document.getElementById("confirm-add-to-cart");
+
+    function openQtyModal() {
+      if (!currentSelection) return;
+      qtyValueEl.textContent = "1";
+
+      qtyProductNameEl.textContent = currentSelection.name;
+      qtyProductVariantEl.textContent =
+        currentSelection.storage + " • Variant " + currentSelection.color;
+      qtyProductPriceEl.textContent = "Harga: Rp " + formatRupiah(currentSelection.price);
+
+      overlayEl.classList.remove("hidden");
+      qtyModalEl.classList.remove("hidden");
+    }
+
+    function closeQtyModal() {
+      qtyModalEl.classList.add("hidden");
+      overlayEl.classList.add("hidden");
+    }
+
+    qtyCloseEl.addEventListener("click", closeQtyModal);
+    overlayEl.addEventListener("click", () => {
+      // close semua panel saat klik overlay
+      closeQtyModal();
+      closeCartPanel();
+    });
+
+    qtyDecreaseEl.addEventListener("click", () => {
+      let val = Number(qtyValueEl.textContent);
+      if (val > 1) {
+        qtyValueEl.textContent = String(val - 1);
+      }
+    });
+
+    qtyIncreaseEl.addEventListener("click", () => {
+      let val = Number(qtyValueEl.textContent);
+      qtyValueEl.textContent = String(val + 1);
+    });
+
+    confirmAddBtn.addEventListener("click", () => {
+      const qty = Number(qtyValueEl.textContent);
+      addToCart(qty);
+      closeQtyModal();
+    });
+
+    // ======== CART ========
+    const cartBtnEl = document.getElementById("cart-btn");
+    const cartPanelEl = document.getElementById("cart-panel");
+    const cartCloseEl = document.getElementById("cart-close");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartTotalEl = document.getElementById("cart-total");
+    const paymentNowEl = document.getElementById("payment-now");
+
+    cartBtnEl.addEventListener("click", () => {
+      openCartPanel();
+    });
+
+    cartCloseEl.addEventListener("click", () => {
+      closeCartPanel();
+    });
+
+    function openCartPanel() {
+      overlayEl.classList.remove("hidden");
+      cartPanelEl.classList.remove("hidden");
+      renderCart();
+    }
+
+    function closeCartPanel() {
+      cartPanelEl.classList.add("hidden");
+      overlayEl.classList.add("hidden");
+    }
+
+    function addToCart(quantity) {
+      if (!currentSelection) return;
+
+      const key =
+        currentSelection.name +
+        "|" +
+        currentSelection.storage +
+        "|" +
+        currentSelection.color;
+
+      const existing = cart.find((item) => item.key === key);
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        cart.push({
+          key,
+          name: currentSelection.name,
+          brand: currentSelection.brand,
+          storage: currentSelection.storage,
+          color: currentSelection.color,
+          price: currentSelection.price,
+          quantity
+        });
+      }
+
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = totalQty;
+    }
+
+    function renderCart() {
+      cartItemsEl.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML =
+          '<p class="empty-state">Keranjang masih kosong. Tambahkan produk terlebih dulu.</p>';
+        cartTotalEl.textContent = "Rp 0";
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        row.innerHTML = `
+          <div class="cart-item-main">
+            <p class="cart-item-name">${item.name}</p>
+            <p class="cart-item-variant">
+              ${item.storage} • Variant ${item.color}
+            </p>
+            <p class="cart-item-price">
+              Rp ${formatRupiah(item.price)} x ${item.quantity}
+            </p>
+            <p class="cart-item-subtotal">
+              Subtotal: Rp ${formatRupiah(itemTotal)}
+            </p>
+          </div>
+          <div class="cart-item-actions">
+            <button class="cart-qty-btn" data-index="${index}" data-action="minus">−</button>
+            <span class="cart-qty-value">${item.quantity}</span>
+            <button class="cart-qty-btn" data-index="${index}" data-action="plus">+</button>
+            <button class="cart-remove-btn" data-index="${index}">Hapus</button>
+          </div>
+        `;
+
+        cartItemsEl.appendChild(row);
+      });
+
+      cartTotalEl.textContent = "Rp " + formatRupiah(total);
+
+      // event tombol qty & hapus
+      cartItemsEl.querySelectorAll(".cart-qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const index = Number(btn.dataset.index);
+          const action = btn.dataset.action;
+          if (action === "plus") {
+            cart[index].quantity += 1;
+          } else if (action === "minus") {
+            cart[index].quantity = Math.max(1, cart[index].quantity - 1);
+          }
+          updateCartCount();
+          renderCart();
+        });
+      });
+
+      cartItemsEl.querySelectorAll(".cart-remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const index = Number(btn.dataset.index);
+          cart.splice(index, 1);
+          updateCartCount();
+          renderCart();
+        });
+      });
+    }
+
+    // ======== PAYMENT VIA WHATSAPP ========
+    paymentNowEl.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Keranjang masih kosong.");
+        return;
+      }
+
+      let total = 0;
+      const lines = cart.map((item) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        return `- ${item.name} ${item.storage} Variant ${item.color} x${item.quantity} - Rp ${formatRupiah(
+          itemTotal
+        )}`;
+      });
+
+      const text =
+        "Halo, saya ingin membeli:\n" +
+        lines.join("\n") +
+        `\nTotal: Rp ${formatRupiah(total)}\nApakah barangnya ready?`;
+
+      // nomor WA: 081224733256 -> format internasional: 6281224733256
+      const waNumber = "6281224733256";
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    });
+
+    // ======== BRAND FILTER (NAVBAR + FILTER BAR) ========
+    function setupBrandFilters() {
+      const chips = document.querySelectorAll(".brand-chip");
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const brand = chip.dataset.brand;
+          activeBrand = brand;
+
+          // toggle active
+          chips.forEach((c) => c.classList.remove("active"));
+          chips.forEach((c) => {
+            if (c.dataset.brand === brand) c.classList.add("active");
+          });
+
+          renderProducts();
+        });
+      });
+    }
+
+    // ======== SEARCH ========
+    const searchInputEl = document.getElementById("search-input");
+    searchInputEl.addEventListener("input", () => {
+      searchKeyword = searchInputEl.value;
+      renderProducts();
+    });
+
+    // ======== HERO SCROLL ========
+    const scrollBtn = document.getElementById("scroll-to-products");
+    scrollBtn.addEventListener("click", () => {
+      document.querySelector(".main").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // ======== INIT ========
+    setupBrandFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
